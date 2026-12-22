@@ -19,16 +19,15 @@ for permission decisions.
   separate outcomes and the last 20 decisions. Seeing a skill is not proof the mod loaded.
 - **No automatic Claude attribution:** applies to newly composed attribution,
   without rewriting authors, commits or existing credit.
-- **silver-plate:** applies the canonical definition: agents try everything first, then one
-  complete, minimal owner message; A/B only for genuine owner decisions.
+- **silver-plate:** complete, minimal owner actions; A/B choices only for genuine
+  owner decisions. Technical dependencies stay assigned to agents.
 - **code-words:** the canonical roadmap issue, read once per task: REST first, then the
   connected GitHub reader's issue read, then its issue search; if all fail, nothing is done
   on the word and the refusals are named. No GraphQL command, no widened access.
 - **autopilot:** the mechanics of the owner's one-pass "autopilot" command (take stock
   without messaging healthy threads, the five steps, one report). The definition stays in
   the canonical issue; the word grants no permission and changes no gate.
-- **xray:** the owner's "x-ray", checked live, in the canonical definition's sections;
-  deployed and rehearsed results stay separate.
+- **xray:** evidence-qualified reports, including deployed versus rehearsed results.
 - **permissions:** diagnoses the failing worker's actual result, prevents repeated
   diagnostic loops, and separates routine technical work from mandatory approvals.
 - **log-reader:** Haiku, low effort, four turns, `Read`/`Grep`/`Glob` only. The parent
@@ -36,9 +35,7 @@ for permission decisions.
 
 Version 0.2.6 reshapes the five skills into numbered steps, each with a command and a check, plus a
 failure table, and tests them with the runbook linter (0.2.5 named code-words' read routes). It changes no permission rule; under `hooks/` only the version
-literal moved, as the version test requires. Unreleased (ships with the next version): the skills' text is shorter; silver-plate,
-x-ray and autopilot point to the canonical definitions instead of repeating them, and the log helper returns its six fields
-without a line cap. It does not
+literal moved, as the version test requires. It does not
 broaden permission approvals or override a classifier refusal. New guidance is not proof that an existing
 blocked task has completed.
 
