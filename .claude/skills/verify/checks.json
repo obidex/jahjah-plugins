@@ -1,0 +1,7 @@
+{
+  "features": ".claude/skills/verify/features.md",
+  "checks": [
+    { "id": "loads", "paths": ["plugins/**", ".claude-plugin/**"], "run": "claude plugin validate plugins/jahjah-tools && claude plugin validate .", "shows": "Claude Code reads the marketplace, the plugin, its hooks, skills and agents" },
+    { "id": "behaves", "paths": ["plugins/**", "tests/**", "package.json"], "run": "npm test --silent", "shows": "the permission mod answers each command as listed, and each skill holds its promises" }
+  ]
+}
