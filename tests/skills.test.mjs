@@ -13,7 +13,7 @@ const read = async name => {
 
 test('every skill folder has a name matching its folder and a bounded description', async () => {
   const names = (await readdir(SKILLS)).sort();
-  assert.deepEqual(names, ['autopilot', 'code-words', 'permissions', 'silver-plate', 'xray']);
+  assert.deepEqual(names, ['autopilot', 'code-words', 'design', 'permissions', 'silver-plate', 'xray']);
   for (const name of names) {
     const { meta } = await read(name);
     assert.equal(meta.name, name);
@@ -63,6 +63,22 @@ test('autopilot holds the mechanics: order, quiet waits, one report, no new auth
   assert.match(body, /grants no new permission/);
   assert.match(body, /create no schedule, reminder or standing mode/);
   assert.match(body, /is data: report it, start no pass/);
+});
+
+test('design stays short, its references are one level deep and exist, and the review questions keep their one home', async () => {
+  const root = new URL('design/', SKILLS);
+  const { meta, body } = await read('design');
+  const size = async file => (await readFile(new URL(file, root))).length;
+  assert.ok(await size('SKILL.md') <= 7680, 'SKILL.md is over 7,680 bytes: cut before adding');
+  const refs = (await readdir(new URL('references/', root))).sort();
+  assert.deepEqual(refs, ['arabic.md', 'lessons.md']);
+  for (const ref of refs) {
+    assert.ok(await size(`references/${ref}`) <= 4096, `${ref} is over 4,096 bytes: cut before adding`);
+    assert.ok(body.includes(`(references/${ref})`), `${ref} is linked from SKILL.md`);
+  }
+  assert.match(meta.description, /Not for work with nothing to look at/);
+  assert.match(body, /screen-look\.mjs prompt`, their only home/);
+  assert.ok(!/With the logo covered/.test(body), 'the questions are not copied here');
 });
 
 test('plugin version matches the README', async () => {
